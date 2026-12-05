@@ -173,6 +173,8 @@ function prepareBrew(beanId, brew = null, preset = undefined) {
     for (const key of ["brewer", "recipe", "intention", "coffee", "water", "temperature"]) {
       brewForm.elements.namedItem(key).value = preset[key] ?? "";
     }
+    // 추천 범위의 가운데 값으로 시작하고, 실제로 쓴 값으로 고쳐 저장한다.
+    brewForm.elements.namedItem("clicks").value = preset.c40 ? Math.round((preset.c40[0] + preset.c40[1]) / 2) : "";
     byId("other-brewer").hidden = true;
   } else {
     loadSetup(beanSelect.value);
@@ -181,6 +183,7 @@ function prepareBrew(beanId, brew = null, preset = undefined) {
   byId("guide-orientation").textContent = [orientationLabels[preset?.orientation], preset?.ice && serveLabels.iced]
     .filter(Boolean).join(" · ");
   byId("inverted-note").hidden = preset?.orientation !== "inverted";
+  byId("clicks-hint").textContent = preset?.c40 ? ` · 추천 ${clicksText(preset).replace("C40 ", "")}` : "";
   byId("recipe-grind").hidden = !preset?.c40;
   if (preset?.c40) {
     byId("recipe-grind").textContent = `추천 분쇄: ${clicksText(preset)} (${grindBasis[preset.grind.basis]}` +
@@ -210,6 +213,11 @@ for (const metric of metrics) {
   const row = element("div", undefined, "metric-row");
   const label = element("label", metric.label);
   label.htmlFor = metric.key;
+  if (metric.key === "clicks") {
+    const hint = element("span", "", "hint");
+    hint.id = "clicks-hint";
+    label.append(hint);
+  }
   const controls = element("div", undefined, "stepper");
   const input = document.createElement("input");
   input.id = metric.key;
