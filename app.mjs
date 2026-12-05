@@ -1,7 +1,7 @@
 import { roastDay, today } from "./dates.mjs";
 import { accessJournal, backupFrom, brewers, gaugeLabels, makeBean, makeBrew, mergeBackup, newId, outcomes, roastLevels } from "./data.mjs";
 
-import { aiPrompt, clicksText, filterRecipes, grindBasis, parseAiRanking, rankRecipes, recipes, serveLabels, serveOf, variantFilters, variantLabel } from "./recipes.mjs";
+import { aiPrompt, brewerText, clicksText, filterRecipes, grindBasis, parseAiRanking, rankRecipes, recipes, serveLabels, serveOf, variantFilters, variantLabel } from "./recipes.mjs";
 import { loadUnspecialty } from "./unspecialty.mjs";
 
 const byId = (id) => document.getElementById(id);
@@ -185,7 +185,7 @@ function prepareBrew(beanId, brew = null, preset = undefined) {
     loadSetup(beanSelect.value);
   }
   byId("recipe-guide").hidden = !preset;
-  byId("guide-orientation").textContent = [preset && variantLabel(preset), preset?.ice && serveLabels.iced]
+  byId("guide-orientation").textContent = [(preset?.orientation || preset?.base) && variantLabel(preset), preset && serveOf(preset) === "iced" && serveLabels.iced]
     .filter(Boolean).join(" · ");
   byId("inverted-note").hidden = preset?.orientation !== "inverted";
   byId("clicks-hint").textContent = preset?.c40 ? ` · 추천 ${clicksText(preset).replace("C40 ", "")}` : "";
@@ -266,8 +266,7 @@ function recipeItem(preset) {
   const row = element("li");
   const pick = button(undefined, "recipe-pick", () => openBrew(undefined, undefined, preset));
   const content = element("span", undefined, "recipe-content");
-  const facts = [preset.orientation ? variantLabel(preset) : preset.base ? `${preset.brewer} + ${variantLabel(preset)}` : preset.brewer,
-    serveOf(preset) === "iced" && serveLabels.iced,
+  const facts = [brewerText(preset), serveOf(preset) === "iced" && serveLabels.iced,
     `${preset.coffee}g / ${preset.water}g` + (preset.ice ? ` + 얼음 ${preset.ice}g` : "")].filter(Boolean);
   if (preset.temperature) facts.push(`${preset.temperature}°C`);
   if (preset.c40) facts.push(clicksText(preset));

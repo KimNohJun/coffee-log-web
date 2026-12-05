@@ -50,10 +50,10 @@ test("모든 드리퍼를 핫과 아이스로 나누고 아이스는 얼음량�
     const iced = filterRecipes(brewer, "", "iced");
     assert.equal(hot.length + iced.length, filterRecipes(brewer).length, brewer);
     assert.ok(hot.length >= 2 && iced.length >= 2, brewer);
-    assert.ok(iced.every((recipe) => recipe.ice > 0 && serveOf(recipe) === "iced"), brewer);
+    assert.ok(iced.every((recipe) => (recipe.ice > 0 || recipe.iced) && serveOf(recipe) === "iced"), brewer);
   }
   assert.equal(filterRecipes("", "", "hot").length + filterRecipes("", "", "iced").length, recipes.length);
-  assert.ok(filterRecipes("", "", "iced").every((recipe) => recipe.ice > 0));
+  assert.ok(filterRecipes("", "", "iced").every((recipe) => recipe.ice > 0 || recipe.iced === true));
   for (const orientation of ["upright", "inverted"]) {
     const iced = filterRecipes(aeroPress, orientation, "iced");
     assert.ok(iced.length >= 1 && iced.every((recipe) => recipe.orientation === orientation), orientation);

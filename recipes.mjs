@@ -14,7 +14,10 @@ export function variantOf(recipe) {
   return filter ? recipe[filter.key] ?? Object.keys(filter.labels)[0] : "";
 }
 export const variantLabel = (recipe) => variantFilters[recipe.brewer]?.labels[variantOf(recipe)] ?? "";
-export const serveOf = (recipe) => (recipe.ice ? "iced" : "hot");
+export const brewerText = (recipe) =>
+  recipe.orientation ? variantLabel(recipe) : recipe.base ? `${recipe.brewer} + ${variantLabel(recipe)}` : recipe.brewer;
+// 얼음량이 원문에 없는 아이스 레시피는 iced: true로 표시한다.
+export const serveOf = (recipe) => (recipe.ice || recipe.iced ? "iced" : "hot");
 
 const wacRecipe = (name) =>
   "https://worldaeropresschampionship.com/pages/recipes#:~:text=" + encodeURIComponent(name);
@@ -375,6 +378,91 @@ export const recipes = [
       "2:00에 가운데로 부어 누적 240g을 맞추고 2:30에 밸브를 닫아요.",
     ],
     source: "https://kurasu.kyoto/collections/hario/products/hario-v60-dripper-neo#:~:text=Kurasu%20Recipe%20with%20HARIO%20Immersion%20Dripper%20SWITCH",
+  },
+  {
+    recipe: "용챔 15g 네오 리버스 스위치",
+    c40: [26, 26],
+    grind: { basis: "c40", original: "코만단테 26클릭 (EK43 12)" },
+    roasts: ["light"],
+    taste: "sweetness",
+    brewer: "하리오 네오",
+    base: "switch",
+    coffee: 15,
+    water: 230,
+    temperature: 92,
+    feature: "물 30g을 먼저 붓고 원두를 넣는 리버스 시작, 후반에 한 번 더 닫아 침지해요.",
+    intention: "물 먼저·후반 재침지가 네오의 빠른 배수를 보완해 단맛과 농도가 올라가는지 보기",
+    steps: [
+      "밸브를 닫고 물 30g을 부어요. 30초 뒤 원두 15g을 넣고 저울을 0으로 맞춰요.",
+      "1:00에 30g까지 붓고, 1:30~1:40 밸브를 열었다가 1:40부터 140g까지 부어요. (실제 누적 170g)",
+      "2:30에 밸브를 닫고 200g까지 부은 뒤 2:40에 열어요. (총 230g)",
+      "3:30~4:00까지 받고, 취향에 따라 물 10g을 더해요.",
+    ],
+    source: "https://www.youtube.com/watch?v=8JD__5hwN0M",
+  },
+  {
+    recipe: "용챔 15g 네오 리버스 스위치 아이스",
+    c40: [25, 25],
+    grind: { basis: "c40", original: "코만단테 25클릭 (EK43 11.5)" },
+    roasts: ["light"],
+    taste: "body",
+    brewer: "하리오 네오",
+    base: "switch",
+    iced: true,
+    coffee: 15,
+    water: 150,
+    temperature: 92,
+    feature: "같은 리버스 방식을 1:10으로 진하게 내려 얼음에 부어요.",
+    intention: "얼음이 녹아도 묽지 않은 바디와 여운이 남는지 보기",
+    steps: [
+      "밸브를 닫고 물 30g을 부어요. 30초 뒤 원두 15g을 넣고 저울을 0으로 맞춰요.",
+      "1:00에 30g까지 붓고, 1:30~1:40 밸브를 열었다가 1:40부터 90g까지 부어요. (실제 누적 120g)",
+      "2:15에 밸브를 닫고 120g까지 부은 뒤 2:30에 열어요. (총 150g)",
+      "3:15~3:30까지 받아 얼음 잔에 부어요. 원문에는 얼음량이 없어요.",
+    ],
+    source: "https://www.youtube.com/watch?v=h_Y2D7Fppgw",
+  },
+  {
+    recipe: "즈하오 양 네오 스위치 상온수 침지",
+    c40: [22, 25],
+    grind: { basis: "estimate", original: "원문 없음" },
+    roasts: ["light", "medium"],
+    taste: "balance",
+    brewer: "하리오 네오",
+    base: "switch",
+    coffee: 16,
+    water: 240,
+    temperature: 94,
+    feature: "2025 월드 V60 챔피언의 네오 레시피. 마지막 80g을 상온수로 부어 침지해요.",
+    intention: "뜨거운 물로 향을 뽑고 상온수 침지로 과추출 없이 단맛·균형이 잡히는지 보기",
+    steps: [
+      "밸브를 연 채 0:00에 가운데로 64g을 붓고, 0:15에 드리퍼를 다섯 번 돌려요.",
+      "0:30에 누적 160g까지 가운데로 부어요.",
+      "1:00에 밸브를 닫고 상온수로 누적 240g을 채운 뒤, 1:15에 다섯 번 돌려요.",
+      "2:00에 밸브를 열어 3:00쯤 다 빠지면 끝이에요.",
+    ],
+    source: "https://tazzina.app/recipes/yang_neo_switch",
+  },
+  {
+    recipe: "커피 사무라이 네오 스위치 강배전 하이브리드",
+    c40: [27, 30],
+    grind: { basis: "grinder", original: "HARIO PRO 65클릭 (중조분쇄)" },
+    roasts: ["dark"],
+    taste: "body",
+    brewer: "하리오 네오",
+    base: "switch",
+    coffee: 20,
+    water: 270,
+    temperature: 90,
+    feature: "침지 뜸 뒤 투과로 내리고, 240g에서 끊고 물 20g을 더하는 강배전 레시피예요.",
+    intention: "추출을 일찍 끊고 가수해 강배전의 쓴맛·잡미 없이 깊은 바디가 나오는지 보기",
+    steps: [
+      "밸브를 닫고 90g을 부어 0:45까지 침지한 뒤, 밸브를 열어 거의 다 빼요.",
+      "1:05쯤 밸브를 연 채 원을 그리며 누적 200g까지 부어요.",
+      "이어서 누적 270g까지 전체에 가볍고 빠르게 부어요.",
+      "서버에 240g이 모이면 드리퍼를 빼고, 뜨거운 물 20g을 더해 저어요.",
+    ],
+    source: "https://coffeestone.net/scaj2026recipe1/",
   },
   {
     recipe: "시몽 데루터 2022 준우승",
@@ -1182,7 +1270,7 @@ export function aiPrompt(bean, candidates) {
     gauges.length && `맛 지표: ${gauges.join(", ")}`,
   ].filter(Boolean);
   const list = candidates.map((recipe) => {
-    const setup = [orientationLabels[recipe.orientation] ?? recipe.brewer, serveLabels[serveOf(recipe)],
+    const setup = [brewerText(recipe), serveLabels[serveOf(recipe)],
       `${recipe.coffee}g/${recipe.water}g` + (recipe.ice ? `+얼음 ${recipe.ice}g` : ""), recipe.temperature && `${recipe.temperature}°C`]
       .filter(Boolean).join(", ");
     return `${recipeNumber(recipe)}. ${recipe.recipe} (${[setup, clicksText(recipe)].filter(Boolean).join(", ")}) - ${recipe.feature}`;
