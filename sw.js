@@ -1,5 +1,5 @@
 const prefix = "coffee-log-web:" + self.registration.scope + ":";
-const cacheName = prefix + "shell-v6";
+const cacheName = prefix + "shell-v7";
 const appFiles = [
   "./", "./styles.css", "./app.mjs", "./dates.mjs", "./data.mjs", "./recipes.mjs", "./unspecialty.mjs",
   "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png",

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { makeBrew } from "../data.mjs";
-import { aeroPress, filterRecipes, recipes, serveOf } from "../recipes.mjs";
+import { aeroPress, filterRecipes, neo, recipes, serveOf } from "../recipes.mjs";
 
 test("추천 레시피의 의도와 추출 설정을 v1 브루에 저장할 수 있다", () => {
   const beans = new Map([["sample", { id: "sample", roastDate: "2024-02-23" }]]);
@@ -67,4 +67,14 @@ test("모든 레시피에 근거가 있는 C40 클릭 범위가 있다", () => {
     assert.ok(min >= 5 && max <= 45, recipe.recipe);
     assert.ok(["c40", "grinder", "descriptor", "estimate"].includes(recipe.grind?.basis), recipe.recipe);
   }
+});
+
+test("네오는 일반과 스위치 베이스 조합으로 나뉜다", () => {
+  const plain = filterRecipes(neo, "plain");
+  const switchBase = filterRecipes(neo, "switch");
+  assert.ok(plain.length >= 1 && switchBase.length >= 1);
+  assert.ok(switchBase.every((recipe) => recipe.base === "switch"));
+  assert.ok(plain.every((recipe) => !recipe.base));
+  assert.equal(plain.length + switchBase.length, filterRecipes(neo).length);
+  assert.ok(recipes.every((recipe) => !recipe.base || recipe.brewer === neo));
 });

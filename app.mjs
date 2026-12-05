@@ -1,7 +1,7 @@
 import { roastDay, today } from "./dates.mjs";
 import { accessJournal, backupFrom, brewers, gaugeLabels, makeBean, makeBrew, mergeBackup, newId, outcomes, roastLevels } from "./data.mjs";
 
-import { aeroPress, aiPrompt, clicksText, filterRecipes, grindBasis, orientationLabels, parseAiRanking, rankRecipes, recipes, serveLabels, serveOf } from "./recipes.mjs";
+import { aiPrompt, clicksText, filterRecipes, grindBasis, parseAiRanking, rankRecipes, recipes, serveLabels, serveOf, variantFilters, variantLabel } from "./recipes.mjs";
 import { loadUnspecialty } from "./unspecialty.mjs";
 
 const byId = (id) => document.getElementById(id);
@@ -185,7 +185,7 @@ function prepareBrew(beanId, brew = null, preset = undefined) {
     loadSetup(beanSelect.value);
   }
   byId("recipe-guide").hidden = !preset;
-  byId("guide-orientation").textContent = [orientationLabels[preset?.orientation], preset?.ice && serveLabels.iced]
+  byId("guide-orientation").textContent = [preset && variantLabel(preset), preset?.ice && serveLabels.iced]
     .filter(Boolean).join(" · ");
   byId("inverted-note").hidden = preset?.orientation !== "inverted";
   byId("clicks-hint").textContent = preset?.c40 ? ` · 추천 ${clicksText(preset).replace("C40 ", "")}` : "";
@@ -266,7 +266,8 @@ function recipeItem(preset) {
   const row = element("li");
   const pick = button(undefined, "recipe-pick", () => openBrew(undefined, undefined, preset));
   const content = element("span", undefined, "recipe-content");
-  const facts = [orientationLabels[preset.orientation] ?? preset.brewer, serveOf(preset) === "iced" && serveLabels.iced,
+  const facts = [preset.orientation ? variantLabel(preset) : preset.base ? `${preset.brewer} + ${variantLabel(preset)}` : preset.brewer,
+    serveOf(preset) === "iced" && serveLabels.iced,
     `${preset.coffee}g / ${preset.water}g` + (preset.ice ? ` + 얼음 ${preset.ice}g` : "")].filter(Boolean);
   if (preset.temperature) facts.push(`${preset.temperature}°C`);
   if (preset.c40) facts.push(clicksText(preset));
@@ -298,18 +299,18 @@ function recipeGroup(label, matches) {
 }
 
 function renderRecipes() {
-  const brewer = byId("recipe-filter").querySelector("input:checked").value;
-  const showOrientations = brewer === aeroPress;
-  const orientation = showOrientations ? byId("orientation-filter").querySelector("input:checked").value : "";
-  const serve = byId("serve-filter").querySelector("input:checked").value;
-  byId("orientation-filters").hidden = !showOrientations;
-  const matching = filterRecipes(brewer, orientation, serve);
-  // "전체"로 둔 필터는 그룹 제목으로 펼친다 (예: 하리오 V60 · 아이스, 정방향 · 핫).
+  const brewer = checkedValue("recipe-filter");
+  const sub = variantFilters[brewer];
+  for (const [key, filter] of Object.entries(variantFilters)) byId(`${filter.key}-filters`).hidden = key !== brewer;
+  const variant = sub ? checkedValue(`${sub.key}-filter`) : "";
+  const serve = checkedValue("serve-filter");
+  const matching = filterRecipes(brewer, variant, serve);
+  // "전체"로 둔 필터는 그룹 제목으로 펼친다 (예: 하리오 V60 · 아이스, 정방향 · 핫, 스위치 베이스 · 핫).
   const brewerKeys = brewer ? [brewer] : brewers;
-  const orientationKeys = showOrientations && !orientation ? Object.keys(orientationLabels) : [orientation];
+  const variantKeys = sub && !variant ? Object.keys(sub.labels) : [variant];
   const serveKeys = serve ? [serve] : Object.keys(serveLabels);
-  let groups = brewerKeys.flatMap((b) => orientationKeys.flatMap((o) => serveKeys.map((s) => [
-    [!brewer && b, !orientation && orientationLabels[o], !serve && serveLabels[s]].filter(Boolean).join(" · "),
+  let groups = brewerKeys.flatMap((b) => variantKeys.flatMap((o) => serveKeys.map((s) => [
+    [!brewer && b, !variant && sub?.labels[o], !serve && serveLabels[s]].filter(Boolean).join(" · "),
     filterRecipes(b, o, s),
   ])));
   rankNotes = new Map();
@@ -334,6 +335,8 @@ function renderRecipes() {
   byId("recipe-count").textContent = `레시피 ${matching.length}개`;
 }
 
+const checkedValue = (id) => byId(id).querySelector("input:checked")?.value ?? "";
+
 function mountRecipeFilter(id, options) {
   const filter = byId(id);
   for (const [value, title] of options) {
@@ -354,7 +357,7 @@ function mountRecipes() {
   const options = brewers.filter((brewer) => available.has(brewer))
     .map((brewer) => [brewer, brewer.replace("하리오 ", "")]);
   mountRecipeFilter("recipe-filter", [["", "전체"], ...options]);
-  mountRecipeFilter("orientation-filter", [["", "전체"], ...Object.entries(orientationLabels)]);
+  for (const { key, labels } of Object.values(variantFilters)) mountRecipeFilter(`${key}-filter`, [["", "전체"], ...Object.entries(labels)]);
   mountRecipeFilter("serve-filter", [["", "전체"], ...Object.entries(serveLabels)]);
   byId("rank-bean").addEventListener("change", renderRecipes);
   renderRecipes();
@@ -380,9 +383,9 @@ function refreshRankBeans() {
 }
 
 function currentMatches() {
-  const checked = (id) => byId(id).querySelector("input:checked")?.value ?? "";
-  const brewer = checked("recipe-filter");
-  return filterRecipes(brewer, brewer === aeroPress ? checked("orientation-filter") : "", checked("serve-filter"));
+  const brewer = checkedValue("recipe-filter");
+  const sub = variantFilters[brewer];
+  return filterRecipes(brewer, sub ? checkedValue(`${sub.key}-filter`) : "", checkedValue("serve-filter"));
 }
 
 byId("ask-ai").addEventListener("click", async () => {
@@ -635,7 +638,7 @@ byId("start-recommendations").addEventListener("click", () => { message(); refre
 byId("recipes-home").addEventListener("click", () => { message(); show("home"); });
 byId("record-back").addEventListener("click", () => {
   if (editing) byId("cancel-edit").click();
-  else show(selectedRecipe ? "recommendations" : "home");
+  else show(selectedRecipe ? "recommendations" : "home", true, true);
 });
 byId("jump-to-tasting").addEventListener("click", () => {
   const heading = byId("tasting-heading");
@@ -644,16 +647,16 @@ byId("jump-to-tasting").addEventListener("click", () => {
 });
 byId("choose-first-bean").addEventListener("click", () => openRegistration("record"));
 byId("register-bean").addEventListener("click", () => openRegistration("beans"));
-byId("cancel-bean").addEventListener("click", () => { message(); show(registrationOrigin); });
+byId("cancel-bean").addEventListener("click", () => { message(); show(registrationOrigin, true, true); });
 byId("restore-first").addEventListener("click", () => { message(); show("settings"); });
 byId("back-to-register").addEventListener("click", () => { message(); show("bean-new"); });
-byId("back-to-beans").addEventListener("click", () => { message(); show("beans"); });
+byId("back-to-beans").addEventListener("click", () => { message(); show("beans", true, true); });
 byId("record-this-bean").addEventListener("click", () => openBrew(historyBeanId));
 byId("cancel-edit").addEventListener("click", () => {
   historyBeanId = editing.beanId;
   prepareBrew();
   message();
-  show("history");
+  show("history", true, true);
 });
 for (const tab of tabs) tab.addEventListener("click", () => {
   if (busy || tab.dataset.screen === activeScreen) return;
@@ -732,6 +735,17 @@ try {
 }
 
 if ("serviceWorker" in navigator) {
+  // 홈 화면 앱·열어 둔 탭은 다시 열지 않으면 예전 코드로 돈다. 앞으로 올 때 새 버전을 확인하고,
+  // 새 버전이 자리를 잡으면 입력 중인 화면이 아닐 때만 새로고침한다.
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController) return;
+    if (["record", "bean-new"].includes(activeScreen)) message("새 버전이 준비됐어요. 앱을 다시 열면 적용돼요.");
+    else location.reload();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") navigator.serviceWorker.getRegistration().then((registration) => registration?.update());
+  });
   navigator.serviceWorker.register("./sw.js").catch(() => {
     message("오프라인 준비에 실패했어요. 온라인에서는 계속 사용할 수 있어요.", true);
   });

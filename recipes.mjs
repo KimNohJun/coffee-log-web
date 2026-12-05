@@ -3,6 +3,17 @@ import { gaugeLabels, roastLevels } from "./data.mjs";
 export const aeroPress = "에어로프레스";
 export const orientationLabels = { upright: "정방향", inverted: "역방향" };
 export const serveLabels = { hot: "핫", iced: "아이스" };
+export const neo = "하리오 네오";
+// 드리퍼 안의 하위 필터: 에어로프레스는 추출 방향, 네오는 스위치 밸브 베이스를 붙인 조합인지.
+export const variantFilters = {
+  [aeroPress]: { key: "orientation", labels: orientationLabels },
+  [neo]: { key: "base", labels: { plain: "일반", switch: "스위치 베이스" } },
+};
+export function variantOf(recipe) {
+  const filter = variantFilters[recipe.brewer];
+  return filter ? recipe[filter.key] ?? Object.keys(filter.labels)[0] : "";
+}
+export const variantLabel = (recipe) => variantFilters[recipe.brewer]?.labels[variantOf(recipe)] ?? "";
 export const serveOf = (recipe) => (recipe.ice ? "iced" : "hot");
 
 const wacRecipe = (name) =>
@@ -352,6 +363,7 @@ export const recipes = [
     roasts: ["light", "medium"],
     taste: "sweetness",
     brewer: "하리오 네오",
+    base: "switch",
     coffee: 16,
     water: 240,
     temperature: 90.5,
@@ -1128,9 +1140,9 @@ export const recipes = [
   },
 ];
 
-export function filterRecipes(brewer = "", orientation = "", serve = "") {
+export function filterRecipes(brewer = "", variant = "", serve = "") {
   return recipes.filter((recipe) => (!brewer || recipe.brewer === brewer) &&
-    (brewer !== aeroPress || !orientation || recipe.orientation === orientation) &&
+    (!variantFilters[brewer] || !variant || variantOf(recipe) === variant) &&
     (!serve || serveOf(recipe) === serve));
 }
 
