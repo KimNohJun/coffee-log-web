@@ -31,6 +31,9 @@ let journal;
 let rankNotes = new Map();
 let catalogBeans = [];
 let activeScreen = "home";
+// 탭마다 마지막으로 보던 화면과 스크롤 위치. 다른 탭에 다녀와도 이어서 본다.
+const lastScreens = {};
+const scrollPositions = {};
 let registrationOrigin = "beans";
 let selectedRecipe;
 let historyBeanId;
@@ -70,7 +73,8 @@ function setBusy(value) {
   }
 }
 
-function show(screen, focus = true) {
+function show(screen, focus = true, restoreScroll = false) {
+  scrollPositions[activeScreen] = window.scrollY;
   activeScreen = screen;
   const hasBeans = journal.beans.length > 0;
   for (const id of screens) byId(id).hidden = id !== screen;
@@ -83,6 +87,7 @@ function show(screen, focus = true) {
   let currentTab = screen;
   if (["record", "recommendations"].includes(screen)) currentTab = "home";
   if (["bean-new", "history"].includes(screen)) currentTab = "beans";
+  lastScreens[currentTab] = screen;
   for (const tab of tabs) {
     if (tab.dataset.screen === currentTab) tab.setAttribute("aria-current", "page");
     else tab.removeAttribute("aria-current");
@@ -90,7 +95,7 @@ function show(screen, focus = true) {
   if (screen === "beans") renderBeans();
   if (screen === "history") renderHistory();
   if (screen === "settings") byId("backup-count").textContent = `원두 ${journal.beans.length}종 · 브루 ${journal.brews.length}잔`;
-  window.scrollTo(0, 0);
+  window.scrollTo(0, restoreScroll ? scrollPositions[screen] ?? 0 : 0);
   if (focus) byId(headings[screen]).focus({ preventScroll: true });
 }
 
@@ -653,7 +658,10 @@ byId("cancel-edit").addEventListener("click", () => {
 for (const tab of tabs) tab.addEventListener("click", () => {
   if (busy || tab.dataset.screen === activeScreen) return;
   message();
-  show(tab.dataset.screen);
+  // 지금 탭을 다시 누르면 그 탭의 첫 화면으로, 다른 탭을 누르면 그 탭에서 보던 화면으로 간다.
+  const current = tab.getAttribute("aria-current") === "page";
+  const screen = current ? tab.dataset.screen : lastScreens[tab.dataset.screen] ?? tab.dataset.screen;
+  show(screen, true, !current);
 });
 beanSelect.addEventListener("change", () => {
   if (!editing && !selectedRecipe) loadSetup(beanSelect.value);
