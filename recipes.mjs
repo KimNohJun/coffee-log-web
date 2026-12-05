@@ -11,6 +11,8 @@ const wacRecipe = (name) =>
 export const recipes = [
   {
     recipe: "테츠 카스야 4:6",
+    c40: [31, 35],
+    grind: { basis: "descriptor", original: "coarse" },
     roasts: ["light", "medium"],
     taste: "balance",
     brewer: "하리오 V60",
@@ -28,6 +30,8 @@ export const recipes = [
   },
   {
     recipe: "테츠 카스야 10푸어",
+    c40: [40, 44],
+    grind: { basis: "c40", original: "Comandante 40-45 clicks (極粗挽き)" },
     roasts: ["light"],
     taste: "acidity",
     brewer: "하리오 네오",
@@ -45,6 +49,8 @@ export const recipes = [
   },
   {
     recipe: "커피 크로니클러 50:50",
+    c40: [18, 22],
+    grind: { basis: "descriptor", original: "medium-fine" },
     roasts: ["light", "medium"],
     taste: "balance",
     brewer: "하리오 스위치",
@@ -61,6 +67,8 @@ export const recipes = [
   },
   {
     recipe: "제임스 호프만 에어로프레스",
+    c40: [14, 17],
+    grind: { basis: "descriptor", original: "fairly fine (finer than pour-over)" },
     roasts: ["light", "medium"],
     taste: "balance",
     brewer: aeroPress,
@@ -78,6 +86,8 @@ export const recipes = [
   },
   {
     recipe: "제임스 호프만 V60 한 잔",
+    c40: [18, 22],
+    grind: { basis: "descriptor", original: "medium-fine" },
     roasts: ["light"],
     taste: "acidity",
     brewer: "하리오 V60",
@@ -94,6 +104,8 @@ export const recipes = [
   },
   {
     recipe: "제임스 호프만 얼티밋 V60",
+    c40: [18, 22],
+    grind: { basis: "descriptor", original: "medium-fine" },
     roasts: ["light", "medium"],
     taste: "balance",
     brewer: "하리오 V60",
@@ -110,6 +122,8 @@ export const recipes = [
   },
   {
     recipe: "팀 웬델보 V60 푸어오버",
+    c40: [23, 26],
+    grind: { basis: "estimate", original: "원문 없음" },
     roasts: ["light"],
     taste: "acidity",
     brewer: "하리오 V60",
@@ -126,6 +140,8 @@ export const recipes = [
   },
   {
     recipe: "쿠라스 교토 V60 3푸어",
+    c40: [19, 22],
+    grind: { basis: "grinder", original: "fine-medium (EK43 #7)" },
     roasts: ["light", "medium"],
     taste: "balance",
     brewer: "하리오 V60",
@@ -143,6 +159,8 @@ export const recipes = [
   },
   {
     recipe: "테츠 카스야 악마의 스위치",
+    c40: [18, 22],
+    grind: { basis: "descriptor", original: "中細挽き (medium-fine)" },
     roasts: ["light", "medium"],
     taste: "sweetness",
     brewer: "하리오 스위치",
@@ -159,6 +177,8 @@ export const recipes = [
   },
   {
     recipe: "라이언 위바와 더블 이머전",
+    c40: [23, 26],
+    grind: { basis: "descriptor", original: "medium" },
     roasts: ["light", "medium"],
     taste: "sweetness",
     brewer: "하리오 스위치",
@@ -175,6 +195,8 @@ export const recipes = [
   },
   {
     recipe: "하리오 스위치 2분 침지",
+    c40: [23, 26],
+    grind: { basis: "descriptor", original: "medium grind" },
     roasts: ["medium", "dark"],
     taste: "body",
     brewer: "하리오 스위치",
@@ -191,6 +213,8 @@ export const recipes = [
   },
   {
     recipe: "쿠라스 네오 라이트 로스트",
+    c40: [20, 23],
+    grind: { basis: "estimate", original: "원문 없음" },
     roasts: ["light"],
     taste: "acidity",
     brewer: "하리오 네오",
@@ -208,6 +232,8 @@ export const recipes = [
   },
   {
     recipe: "팀 웬델보 에어로프레스",
+    c40: [14, 17],
+    grind: { basis: "descriptor", original: "fine filter ground" },
     roasts: ["light"],
     taste: "acidity",
     brewer: aeroPress,
@@ -225,6 +251,8 @@ export const recipes = [
   },
   {
     recipe: "벤델리엔 판 뷔닉 2019 정방향",
+    c40: [27, 30],
+    grind: { basis: "descriptor", original: "medium-coarse (7/10)" },
     roasts: ["light", "medium"],
     taste: "sweetness",
     brewer: aeroPress,
@@ -243,6 +271,8 @@ export const recipes = [
   },
   {
     recipe: "조지 스타니카 2024 정방향",
+    c40: [29, 29],
+    grind: { basis: "c40", original: "Comandante C40 Mk4 Red Clix 58 clicks" },
     roasts: ["light", "medium"],
     taste: "balance",
     brewer: aeroPress,
@@ -261,6 +291,8 @@ export const recipes = [
   },
   {
     recipe: "코타로 랜덤 브루어스 에어로프레스",
+    c40: [30, 33],
+    grind: { basis: "grinder", original: "Fellow Ode Gen2 7.2" },
     roasts: ["light", "medium"],
     taste: "acidity",
     brewer: aeroPress,
@@ -279,6 +311,8 @@ export const recipes = [
   },
   {
     recipe: "랜스 헤드릭 1-2-1 V60",
+    c40: [26, 29],
+    grind: { basis: "descriptor", original: "medium to medium-coarse" },
     roasts: ["light", "medium"],
     taste: "sweetness",
     brewer: "하리오 V60",
@@ -295,6 +329,8 @@ export const recipes = [
   },
   {
     recipe: "파트너스 커피 스위치",
+    c40: [18, 22],
+    grind: { basis: "descriptor", original: "Medium-Fine" },
     roasts: ["light", "medium"],
     taste: "balance",
     brewer: "하리오 스위치",
@@ -311,6 +347,8 @@ export const recipes = [
   },
   {
     recipe: "쿠라스 네오 스위치 하이브리드",
+    c40: [32, 35],
+    grind: { basis: "grinder", original: "Fellow Ode Gen2 #8.0 (coarse)" },
     roasts: ["light", "medium"],
     taste: "sweetness",
     brewer: "하리오 네오",
@@ -328,6 +366,8 @@ export const recipes = [
   },
   {
     recipe: "시몽 데루터 2022 준우승",
+    c40: [23, 23],
+    grind: { basis: "c40", original: "Comandante 23 clicks" },
     roasts: ["medium", "dark"],
     taste: "body",
     brewer: aeroPress,
@@ -346,6 +386,8 @@ export const recipes = [
   },
   {
     recipe: "타이 위파수트 2023 정방향",
+    c40: [28, 31],
+    grind: { basis: "grinder", original: "1ZPresso ZP6 65 clicks" },
     roasts: ["light", "medium"],
     taste: "sweetness",
     brewer: aeroPress,
@@ -364,6 +406,8 @@ export const recipes = [
   },
   {
     recipe: "박정수 2017 세계대회",
+    c40: [14, 17],
+    grind: { basis: "descriptor", original: "3/10 (1=very fine, 10=very coarse)" },
     roasts: ["medium", "dark"],
     taste: "body",
     brewer: aeroPress,
@@ -382,6 +426,8 @@ export const recipes = [
   },
   {
     recipe: "조지 스타니카 2024 대회 원본",
+    c40: [29, 29],
+    grind: { basis: "c40", original: "Comandante C40 Mk4 Red Clix 58 clicks" },
     roasts: ["light"],
     taste: "acidity",
     brewer: aeroPress,
@@ -400,6 +446,8 @@ export const recipes = [
   },
   {
     recipe: "지비 리틀 2022 대회 원본",
+    c40: [20, 24],
+    grind: { basis: "grinder", original: "Kinu setting 4 (double grind)" },
     roasts: ["light", "medium"],
     taste: "sweetness",
     brewer: aeroPress,
@@ -418,6 +466,8 @@ export const recipes = [
   },
   {
     recipe: "투오마스 메리칸토 2021 대회 원본",
+    c40: [26, 28],
+    grind: { basis: "grinder", original: "Macap Labo 70D 7.0" },
     roasts: ["medium", "dark"],
     taste: "sweetness",
     brewer: aeroPress,
@@ -436,6 +486,8 @@ export const recipes = [
   },
   {
     recipe: "벤델리엔 판 뷔닉 2019 대회 원본",
+    c40: [27, 30],
+    grind: { basis: "grinder", original: "Mahlkonig EK43S 7/10" },
     roasts: ["light", "medium"],
     taste: "sweetness",
     brewer: aeroPress,
@@ -454,6 +506,8 @@ export const recipes = [
   },
   {
     recipe: "카롤리나 가라이 2018 대회 원본",
+    c40: [31, 35],
+    grind: { basis: "grinder", original: "Mahlkonig EK43S 8/10" },
     roasts: ["medium", "dark"],
     taste: "body",
     brewer: aeroPress,
@@ -472,6 +526,8 @@ export const recipes = [
   },
   {
     recipe: "폴리나 미츠카 2017 대회 원본",
+    c40: [31, 35],
+    grind: { basis: "descriptor", original: "8/10 (1=very fine, 10=very coarse)" },
     roasts: ["medium", "dark"],
     taste: "sweetness",
     brewer: aeroPress,
@@ -490,6 +546,8 @@ export const recipes = [
   },
   {
     recipe: "필리프 쿠하르치크 2016 대회 원본",
+    c40: [31, 35],
+    grind: { basis: "descriptor", original: "coarse" },
     roasts: ["medium", "dark"],
     taste: "body",
     brewer: aeroPress,
@@ -508,6 +566,8 @@ export const recipes = [
   },
   {
     recipe: "제임스 호프만 아이스 V60",
+    c40: [18, 22],
+    grind: { basis: "descriptor", original: "a little bit finer than hot V60 (medium-fine)" },
     roasts: ["light", "medium"],
     taste: "acidity",
     brewer: "하리오 V60",
@@ -526,6 +586,8 @@ export const recipes = [
   },
   {
     recipe: "테츠 카스야 4:6 아이스 V60",
+    c40: [31, 35],
+    grind: { basis: "descriptor", original: "粗挽き (coarse)" },
     roasts: ["light", "medium"],
     taste: "balance",
     brewer: "하리오 V60",
@@ -545,6 +607,8 @@ export const recipes = [
   },
   {
     recipe: "쿠라스 아이스 V60",
+    c40: [18, 22],
+    grind: { basis: "descriptor", original: "medium-fine" },
     roasts: ["light"],
     taste: "acidity",
     brewer: "하리오 V60",
@@ -564,6 +628,8 @@ export const recipes = [
   },
   {
     recipe: "모건 에크로스 아이스 V60",
+    c40: [18, 22],
+    grind: { basis: "descriptor", original: "medium-fine (slightly finer than hot V60)" },
     roasts: ["light"],
     taste: "acidity",
     brewer: "하리오 V60",
@@ -582,6 +648,8 @@ export const recipes = [
   },
   {
     recipe: "토모야의 커피주쿠 40초 아이스 네오",
+    c40: [18, 19],
+    grind: { basis: "c40", original: "コマンダンテ 18〜19クリック" },
     roasts: ["light", "medium"],
     taste: "acidity",
     brewer: "하리오 네오",
@@ -600,6 +668,8 @@ export const recipes = [
   },
   {
     recipe: "가치커피 아이스 네오",
+    c40: [27, 30],
+    grind: { basis: "descriptor", original: "설탕 굵기 정도로 굵게" },
     roasts: ["light", "medium"],
     taste: "balance",
     brewer: "하리오 네오",
@@ -618,6 +688,8 @@ export const recipes = [
   },
   {
     recipe: "애드나인스 커피 아이스 네오",
+    c40: [23, 26],
+    grind: { basis: "descriptor", original: "中挽き" },
     roasts: ["light", "medium"],
     taste: "sweetness",
     brewer: "하리오 네오",
@@ -636,6 +708,8 @@ export const recipes = [
   },
   {
     recipe: "테츠 카스야 하이브리드 아이스 스위치",
+    c40: [28, 28],
+    grind: { basis: "c40", original: "コマンダンテ 28クリック" },
     roasts: ["light", "medium"],
     taste: "sweetness",
     brewer: "하리오 스위치",
@@ -653,6 +727,8 @@ export const recipes = [
   },
   {
     recipe: "제임스 호프만 침출식 아이스 스위치",
+    c40: [16, 20],
+    grind: { basis: "descriptor", original: "finer than pour-over, not as fine as espresso" },
     roasts: ["light"],
     taste: "body",
     brewer: "하리오 스위치",
@@ -670,6 +746,8 @@ export const recipes = [
   },
   {
     recipe: "칼디스 커피 하이브리드 급랭 스위치",
+    c40: [18, 21],
+    grind: { basis: "grinder", original: "Fellow Ode Gen 2 4–5 / Fellow Opus 4.3 / Baratza Encore ESP 25–30 / Timemore C3 " },
     roasts: ["light"],
     taste: "balance",
     brewer: "하리오 스위치",
@@ -689,6 +767,8 @@ export const recipes = [
   },
   {
     recipe: "에어로프레스 공식 재패니즈 아이스",
+    c40: [18, 21],
+    grind: { basis: "descriptor", original: "medium-fine (slightly finer than standard AeroPress)" },
     roasts: ["light", "medium"],
     taste: "balance",
     brewer: aeroPress,
@@ -708,6 +788,8 @@ export const recipes = [
   },
   {
     recipe: "에어로프레스 공식 플래시 브루",
+    c40: [18, 22],
+    grind: { basis: "descriptor", original: "medium-fine" },
     roasts: ["light"],
     taste: "acidity",
     brewer: aeroPress,
@@ -728,6 +810,8 @@ export const recipes = [
   },
   {
     recipe: "제임스 호프만 아이스 에어로프레스",
+    c40: [19, 22],
+    grind: { basis: "descriptor", original: "finer end of medium" },
     roasts: ["light"],
     taste: "sweetness",
     brewer: aeroPress,
@@ -747,6 +831,8 @@ export const recipes = [
   },
   {
     recipe: "유러피안 커피 트립 아이스 에어로프레스",
+    c40: [12, 12],
+    grind: { basis: "c40", original: "12 clicks on Comandante" },
     roasts: ["light", "medium"],
     taste: "acidity",
     brewer: aeroPress,
@@ -765,6 +851,8 @@ export const recipes = [
   },
   {
     recipe: "알렉산더 밀스 아이스 에어로프레스",
+    c40: [18, 21],
+    grind: { basis: "descriptor", original: "Medium/Fine (pretty fine)" },
     roasts: ["light"],
     taste: "acidity",
     brewer: aeroPress,
@@ -784,6 +872,8 @@ export const recipes = [
   },
   {
     recipe: "크레마 커피 아이스 에어로프레스",
+    c40: [15, 19],
+    grind: { basis: "descriptor", original: "halfway between espresso and drip (seasoning rub)" },
     roasts: ["medium", "dark"],
     taste: "body",
     brewer: aeroPress,
@@ -803,6 +893,8 @@ export const recipes = [
   },
   {
     recipe: "라이트 업 커피 하리오 네오 4푸어",
+    c40: [24, 25],
+    grind: { basis: "c40", original: "コマンダンテ 24〜25クリック" },
     roasts: ["light", "medium"],
     taste: "sweetness",
     brewer: "하리오 네오",
@@ -821,6 +913,8 @@ export const recipes = [
   },
   {
     recipe: "리버베드 커피 하리오 네오 5푸어",
+    c40: [23, 26],
+    grind: { basis: "descriptor", original: "中挽きくらい" },
     roasts: ["light", "medium"],
     taste: "acidity",
     brewer: "하리오 네오",
@@ -839,6 +933,8 @@ export const recipes = [
   },
   {
     recipe: "퀄리티 라이프 커피 하리오 네오 2단 푸어",
+    c40: [18, 22],
+    grind: { basis: "descriptor", original: "Medium-Fine (table salt)" },
     roasts: ["light", "medium"],
     taste: "balance",
     brewer: "하리오 네오",
@@ -856,6 +952,8 @@ export const recipes = [
   },
   {
     recipe: "커피 사무라이 하리오 네오 강배전 2푸어",
+    c40: [27, 30],
+    grind: { basis: "grinder", original: "中粗挽き（ハリオ コーヒーグラインダー・プロ 挽き目60）" },
     roasts: ["dark"],
     taste: "body",
     brewer: "하리오 네오",
@@ -873,6 +971,8 @@ export const recipes = [
   },
   {
     recipe: "올레 크리스티안 뵈엔 하리오 스위치",
+    c40: [18, 22],
+    grind: { basis: "descriptor", original: "medium-fine" },
     roasts: ["light"],
     taste: "sweetness",
     brewer: "하리오 스위치",
@@ -891,6 +991,8 @@ export const recipes = [
   },
   {
     recipe: "에미 후카호리 하리오 스위치",
+    c40: [25, 25],
+    grind: { basis: "c40", original: "Comandante C40 25 clicks (medium-coarse)" },
     roasts: ["light", "medium"],
     taste: "balance",
     brewer: "하리오 스위치",
@@ -908,6 +1010,8 @@ export const recipes = [
   },
   {
     recipe: "쿠라스 교토 스위치 10g 하이브리드",
+    c40: [23, 26],
+    grind: { basis: "descriptor", original: "medium grind" },
     roasts: ["light", "medium"],
     taste: "acidity",
     brewer: "하리오 스위치",
@@ -925,6 +1029,8 @@ export const recipes = [
   },
   {
     recipe: "스캇 라오 V60 라오 스핀",
+    c40: [20, 23],
+    grind: { basis: "estimate", original: "원문 없음" },
     roasts: ["light"],
     taste: "sweetness",
     brewer: "하리오 V60",
@@ -943,6 +1049,8 @@ export const recipes = [
   },
   {
     recipe: "오닉스 커피 랩 V60 3푸어",
+    c40: [20, 20],
+    grind: { basis: "c40", original: "Comandante 20 clicks" },
     roasts: ["light"],
     taste: "acidity",
     brewer: "하리오 V60",
@@ -960,6 +1068,8 @@ export const recipes = [
   },
   {
     recipe: "에이프릴 커피 V60 4푸어",
+    c40: [27, 30],
+    grind: { basis: "descriptor", original: "medium-coarse (relatively coarse)" },
     roasts: ["light", "medium"],
     taste: "sweetness",
     brewer: "하리오 V60",
@@ -978,6 +1088,8 @@ export const recipes = [
   },
   {
     recipe: "스텀프타운 커피 에어로프레스 정방향",
+    c40: [14, 17],
+    grind: { basis: "descriptor", original: "fine (table salt)" },
     roasts: ["light"],
     taste: "sweetness",
     brewer: aeroPress,
@@ -996,6 +1108,8 @@ export const recipes = [
   },
   {
     recipe: "에어로프레스 공식 알렉스 정방향",
+    c40: [23, 26],
+    grind: { basis: "descriptor", original: "medium" },
     roasts: ["light", "medium"],
     taste: "balance",
     brewer: aeroPress,
@@ -1021,7 +1135,7 @@ export function filterRecipes(brewer = "", orientation = "", serve = "") {
 }
 
 export const grindBasis = { c40: "원문 C40", grinder: "다른 그라인더 환산", descriptor: "분쇄도 표현 환산", estimate: "추정" };
-export const clicksText = (recipe) => recipe.clicks ? `C40 ${recipe.clicks[0]}~${recipe.clicks[1]}클릭` : "";
+export const clicksText = ({ c40 }) => !c40 ? "" : `C40 ${c40[0] === c40[1] ? c40[0] : c40.join("~")}클릭`;
 
 export const tasteLabels = { acidity: "산미", sweetness: "단맛", body: "바디", balance: "균형" };
 const tasteGauge = { acidity: "acidity", sweetness: "ferment", body: "body" };

@@ -59,3 +59,12 @@ test("모든 드리퍼를 핫과 아이스로 나누고 아이스는 얼음량�
     assert.ok(iced.length >= 1 && iced.every((recipe) => recipe.orientation === orientation), orientation);
   }
 });
+
+test("모든 레시피에 근거가 있는 C40 클릭 범위가 있다", () => {
+  for (const recipe of recipes) {
+    const [min, max] = recipe.c40 ?? [];
+    assert.ok(Number.isInteger(min) && Number.isInteger(max) && min <= max && max - min <= 4, recipe.recipe);
+    assert.ok(min >= 5 && max <= 45, recipe.recipe);
+    assert.ok(["c40", "grinder", "descriptor", "estimate"].includes(recipe.grind?.basis), recipe.recipe);
+  }
+});

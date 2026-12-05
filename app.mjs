@@ -74,8 +74,7 @@ function show(screen, focus = true) {
   activeScreen = screen;
   const hasBeans = journal.beans.length > 0;
   for (const id of screens) byId(id).hidden = id !== screen;
-  byId("dock").hidden = !hasBeans && screen !== "record";
-  byId("main-tabs").hidden = !hasBeans;
+  byId("dock").hidden = false;
   byId("record-actions").hidden = screen !== "record";
   byId("cancel-edit").hidden = !editing;
   byId("restore-first").hidden = hasBeans;
@@ -182,8 +181,8 @@ function prepareBrew(beanId, brew = null, preset = undefined) {
   byId("guide-orientation").textContent = [orientationLabels[preset?.orientation], preset?.ice && serveLabels.iced]
     .filter(Boolean).join(" · ");
   byId("inverted-note").hidden = preset?.orientation !== "inverted";
-  byId("recipe-grind").hidden = !preset?.clicks;
-  if (preset?.clicks) {
+  byId("recipe-grind").hidden = !preset?.c40;
+  if (preset?.c40) {
     byId("recipe-grind").textContent = `추천 분쇄: ${clicksText(preset)} (${grindBasis[preset.grind.basis]}` +
       (preset.grind.original && preset.grind.original !== "원문 없음" ? ` · 원문: ${preset.grind.original})` : ")");
   }
@@ -257,7 +256,7 @@ function recipeItem(preset) {
   const facts = [orientationLabels[preset.orientation] ?? preset.brewer, serveOf(preset) === "iced" && serveLabels.iced,
     `${preset.coffee}g / ${preset.water}g` + (preset.ice ? ` + 얼음 ${preset.ice}g` : "")].filter(Boolean);
   if (preset.temperature) facts.push(`${preset.temperature}°C`);
-  if (preset.clicks) facts.push(clicksText(preset));
+  if (preset.c40) facts.push(clicksText(preset));
   if (rankNotes.has(preset)) facts.unshift(rankNotes.get(preset).place);
   content.append(
     element("span", facts.join(" · "), "recipe-facts"),
