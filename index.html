@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f0ecde">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="커피 기록">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>커피 기록</title>
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="brand shell">
+    <img src="./icon-192.png" alt="" width="32" height="32">
+    <span>커피 기록</span>
+  </header>
+  <main class="shell">
+    <p id="status" class="status" role="status"></p>
+    <section id="home" class="start" aria-labelledby="home-title" hidden>
+      <div class="start-heading">
+        <h1 id="home-title" tabindex="-1">오늘은<br>어떻게 내릴까?</h1>
+        <div class="print-mark" aria-hidden="true"></div>
+      </div>
+      <div class="start-actions">
+        <button id="start-manual" class="route direct" type="button">
+          <span><strong>레시피 기록하기</strong><small>내 의도와 추출 설정으로 시작</small></span>
+          <span class="route-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button id="start-recommendations" class="route" type="button">
+          <span><strong>레시피 추천받기</strong><small>오늘 내고 싶은 맛으로 골라보기</small></span>
+          <span class="route-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="recommendations" aria-labelledby="recommend-title" hidden>
+      <button id="recipes-home" class="plain back-button" type="button"><span aria-hidden="true">←</span> 처음으로</button>
+      <header class="screen-heading recommendations-heading">
+        <h1 id="recommend-title" tabindex="-1">레시피 추천받기</h1>
+      </header>
+      <fieldset class="recipe-filters">
+        <legend>내 원두에 맞춰 순위 보기</legend>
+        <select id="rank-bean" aria-controls="recipe-list"><option value="">원두 선택 안 함</option></select>
+        <div id="rank-tools" hidden>
+          <p id="rank-hint" class="hint"></p>
+          <button id="ask-ai" class="plain" type="button">구독 AI로 분석 요청</button>
+          <details class="details">
+            <summary>AI 순위 붙여넣기</summary>
+            <textarea id="ai-answer" rows="3" placeholder="AI 답의 마지막 줄 예: 순위: 12, 3, 40"></textarea>
+            <button id="apply-ai" class="plain" type="button">AI 순위 적용</button>
+            <button id="clear-ai" class="plain" type="button">규칙 순위로 되돌리기</button>
+          </details>
+        </div>
+      </fieldset>
+      <fieldset class="recipe-filters">
+        <legend>드리퍼</legend>
+        <div id="recipe-filter" class="choices recipe-filter" aria-controls="recipe-list"></div>
+      </fieldset>
+      <fieldset id="orientation-filters" class="recipe-filters" hidden>
+        <legend>추출 방향</legend>
+        <div id="orientation-filter" class="choices recipe-filter" aria-controls="recipe-list"></div>
+      </fieldset>
+      <fieldset id="serve-filters" class="recipe-filters">
+        <legend>온도</legend>
+        <div id="serve-filter" class="choices recipe-filter" aria-controls="recipe-list"></div>
+      </fieldset>
+      <p id="recipe-count" class="hint recipe-count" role="status"></p>
+      <div id="recipe-list"></div>
+    </section>
+
+    <section id="record" aria-labelledby="record-title" hidden>
+      <button id="record-back" class="plain back-button" type="button"></button>
+      <div class="day-card">
+        <div class="day-caption">
+          <h1 id="record-title" tabindex="-1">기록하기</h1>
+          <p id="chosen-bean"></p>
+        </div>
+        <div class="day-counter">
+          <output id="roast-day" for="bean-select brew-date"></output>
+          <p id="day-label">로스팅 후 경과일</p>
+        </div>
+      </div>
+      <form id="brew-form">
+        <div class="sheet date-row">
+          <div>
+            <label for="bean-select">원두</label>
+            <select id="bean-select" name="beanId" required></select>
+            <button id="choose-first-bean" class="secondary" type="button" hidden>원두 등록</button>
+          </div>
+          <div>
+            <label for="brew-date">추출일</label>
+            <input id="brew-date" name="date" type="date" required>
+          </div>
+        </div>
+        <p id="date-error" class="error date-error" hidden>추출일은 로스팅일과 같거나 이후여야 해요.</p>
+
+        <details class="sheet details" id="brew-details">
+          <summary><span>추출 설정</span><span id="setup-summary" class="hint">의도 · 드리퍼 · 추출 수치</span></summary>
+          <div class="detail-body">
+            <h2>내리기 전</h2>
+            <label for="intention">의도</label>
+            <input id="intention" name="intention" maxlength="160" placeholder="예: 단맛을 더 끌어내기">
+            <fieldset>
+              <legend>드리퍼</legend>
+              <div id="brewers" class="choices brewer-choices">
+                <label><input type="radio" name="brewer" value="하리오 V60"><span>V60</span></label>
+                <label><input type="radio" name="brewer" value="하리오 스위치"><span>스위치</span></label>
+                <label><input type="radio" name="brewer" value="하리오 네오"><span>네오</span></label>
+                <label><input type="radio" name="brewer" value="에어로프레스"><span>에어로프레스</span></label>
+                <label id="other-brewer" hidden><input type="radio" name="brewer" value="기타"><span>기타</span></label>
+              </div>
+            </fieldset>
+            <label for="recipe">레시피</label>
+            <input id="recipe" name="recipe" maxlength="120" placeholder="예: 4:6">
+            <div id="recipe-guide" class="recipe-guide" hidden>
+              <h3>추출 순서 <span id="guide-orientation" class="hint"></span></h3>
+              <p id="inverted-note" class="hint" hidden>역방향은 뜨거운 물이 쏟아질 수 있어 제조사가 권장하지 않아요. <a href="https://aeropress.com/pages/faq" target="_blank" rel="noopener noreferrer">제조사 안내 ↗</a></p>
+              <ol id="recipe-steps"></ol>
+              <a id="recipe-source" href="#" target="_blank" rel="noopener noreferrer">원본 레시피 ↗</a>
+            </div>
+            <h2 class="metric-heading">추출 수치</h2>
+            <div id="metrics"></div>
+            <button id="jump-to-tasting" class="secondary jump-to-tasting" type="button">검사지 작성 ↓</button>
+          </div>
+        </details>
+
+        <section class="sheet tasting" aria-labelledby="tasting-heading">
+          <h2 id="tasting-heading" tabindex="-1">검사지 <span>마신 뒤</span></h2>
+          <fieldset>
+            <legend>별점</legend>
+            <div class="stars" id="stars">
+              <label><input type="radio" name="rating" value="1" aria-label="1점"><span aria-hidden="true">★</span></label>
+              <label><input type="radio" name="rating" value="2" aria-label="2점"><span aria-hidden="true">★</span></label>
+              <label><input type="radio" name="rating" value="3" aria-label="3점"><span aria-hidden="true">★</span></label>
+              <label><input type="radio" name="rating" value="4" aria-label="4점"><span aria-hidden="true">★</span></label>
+              <label><input type="radio" name="rating" value="5" aria-label="5점"><span aria-hidden="true">★</span></label>
+            </div>
+          </fieldset>
+          <label for="taste">맛 메모</label>
+          <textarea id="taste" name="taste" rows="2" maxlength="500" placeholder="예: 복숭아, 은은한 단맛"></textarea>
+          <fieldset>
+            <legend>의도대로 됐나요?</legend>
+            <div class="choices outcomes">
+              <label><input type="radio" name="outcome" value="yes"><span>예</span></label>
+              <label><input type="radio" name="outcome" value="unsure"><span>애매</span></label>
+              <label><input type="radio" name="outcome" value="no"><span>아니오</span></label>
+            </div>
+          </fieldset>
+          <label for="next">다음엔?</label>
+          <textarea id="next" name="next" rows="1" maxlength="500" placeholder="예: 물 온도 1°C 낮추기"></textarea>
+        </section>
+      </form>
+    </section>
+
+    <section id="beans" aria-labelledby="beans-title" hidden>
+      <header class="screen-heading">
+        <h1 id="beans-title" tabindex="-1">원두</h1>
+        <button id="register-bean" class="secondary" type="button">원두 등록</button>
+      </header>
+      <div id="bean-list"></div>
+    </section>
+
+    <section id="bean-new" aria-labelledby="bean-new-title" hidden>
+      <header class="screen-heading">
+        <h1 id="bean-new-title" tabindex="-1">원두 등록</h1>
+        <button id="cancel-bean" class="plain" type="button">취소</button>
+      </header>
+      <form id="bean-form" class="sheet bean-form">
+        <div class="catalog-pick">
+          <button id="load-catalog" class="plain" type="button">언스페셜티 원두 불러오기</button>
+          <select id="catalog-bean" aria-label="언스페셜티 원두" hidden></select>
+        </div>
+        <label for="bean-name">원두 이름</label>
+        <input id="bean-name" name="name" required maxlength="120" autocomplete="off" placeholder="예: 에티오피아 구지">
+        <label for="roast-date">로스팅일</label>
+        <input id="roast-date" name="roastDate" type="date" required>
+        <label for="roaster">로스터리</label>
+        <input id="roaster" name="roaster" maxlength="120" placeholder="예: 비로소커피">
+        <details class="details">
+          <summary>산지·가공, 컵노트, 구매처</summary>
+          <label for="origin">산지·가공</label>
+          <input id="origin" name="origin" maxlength="120">
+          <label for="tasting-notes">로스터 컵노트</label>
+          <input id="tasting-notes" name="tastingNotes" maxlength="160">
+          <label for="shop">구매처</label>
+          <input id="shop" name="shop" maxlength="120">
+        </details>
+        <details id="profile-details" class="details">
+          <summary>맛 프로필 (레시피 추천용)</summary>
+          <label for="roast-level">로스팅 정도</label>
+          <select id="roast-level" name="roastLevel">
+            <option value="">모름</option>
+            <option value="light">라이트</option>
+            <option value="medium">미디엄</option>
+            <option value="dark">다크</option>
+          </select>
+          <div class="gauge-fields">
+            <label>산미 <select name="acidity"></select></label>
+            <label>바디감 <select name="body"></select></label>
+            <label>발효도 <select name="ferment"></select></label>
+          </div>
+        </details>
+        <button class="primary" type="submit">원두 저장</button>
+      </form>
+      <button id="restore-first" class="plain restore-first" type="button" hidden>기존 JSON 백업 가져오기</button>
+    </section>
+
+    <section id="history" aria-labelledby="history-title" hidden>
+      <button id="back-to-beans" class="plain back-button" type="button"><span aria-hidden="true">‹</span> 원두 목록</button>
+      <header class="screen-heading history-heading">
+        <h1 id="history-title" tabindex="-1"></h1>
+        <p id="history-meta" class="hint"></p>
+      </header>
+      <button id="record-this-bean" class="primary" type="button">이 원두로 기록</button>
+      <ol id="brew-list"></ol>
+    </section>
+
+    <section id="settings" aria-labelledby="settings-title" hidden>
+      <header class="screen-heading">
+        <h1 id="settings-title" tabindex="-1">설정</h1>
+        <button id="back-to-register" class="plain" type="button" hidden>원두 등록으로</button>
+      </header>
+      <div class="sheet settings-card">
+        <h2>기록 백업</h2>
+        <p class="hint" id="backup-count"></p>
+        <p>기록은 이 브라우저에 저장돼요. 기기를 바꾸거나 홈 화면 앱으로 옮길 때 JSON 백업을 사용하세요.</p>
+        <div class="backup-actions">
+          <button id="export" class="primary" type="button">JSON 내보내기</button>
+          <button id="import" class="secondary" type="button">JSON 가져오기</button>
+          <input id="backup-file" type="file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+      <div class="sheet settings-card">
+        <h2>홈 화면에 추가</h2>
+        <ol>
+          <li>아이폰 Safari에서 이 페이지를 열어요.</li>
+          <li><strong>공유 → 홈 화면에 추가</strong>를 눌러요.</li>
+          <li>‘웹 앱으로 열기’가 보이면 켜고 <strong>추가</strong>를 눌러요.</li>
+        </ol>
+      </div>
+    </section>
+    <noscript><p>기록하려면 Safari에서 JavaScript를 켜 주세요.</p></noscript>
+  </main>
+
+  <footer id="dock" class="dock" hidden>
+    <div class="dock-inner">
+      <div id="record-actions" class="record-actions" hidden>
+        <button id="cancel-edit" class="plain" type="button" hidden>취소</button>
+        <button id="save-brew" class="primary" form="brew-form" type="submit">브루 저장</button>
+      </div>
+      <nav id="main-tabs" class="tabs" aria-label="주 메뉴">
+        <button type="button" data-screen="home"><i class="tab-icon pen" aria-hidden="true"></i>기록하기</button>
+        <button type="button" data-screen="beans"><i class="tab-icon bean" aria-hidden="true"></i>원두</button>
+        <button type="button" data-screen="settings"><i class="tab-icon gear" aria-hidden="true"></i>설정</button>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-detail">
+    <h2 id="delete-title">이 브루를 삭제할까요?</h2>
+    <p id="delete-detail"></p>
+    <p class="hint">삭제한 기록은 되돌릴 수 없어요.</p>
+    <div class="dialog-actions">
+      <button id="cancel-delete" class="secondary" type="button" autofocus>취소</button>
+      <button id="confirm-delete" class="danger" type="button">삭제하기</button>
+    </div>
+  </dialog>
+</body>
+</html>

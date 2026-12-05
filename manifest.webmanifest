@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "커피 기록",
+  "short_name": "커피 기록",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f0ecde",
+  "theme_color": "#f0ecde",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
