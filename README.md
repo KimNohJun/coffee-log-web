@@ -2,6 +2,10 @@
 
 아이폰 Safari에서 원두와 핸드드립 기록을 관리하는 한국어 웹앱입니다. 앱은 HTML·CSS·JavaScript로 구성돼 있어 빌드나 패키지 설치 없이 실행할 수 있습니다.
 
+## 바로 열기
+
+[https://kimnohjun.github.io/coffee-log-web/](https://kimnohjun.github.io/coffee-log-web/)에서 아이폰·윈도우·맥 어디서나 열 수 있습니다. `main`에 푸시하면 GitHub Pages가 다시 배포합니다. 기록은 기기·브라우저마다 따로 저장되므로 옮길 때는 **설정**의 JSON 내보내기·가져오기를 씁니다.
+
 ## Mac에서 열기
 
 이 저장소 폴더에서 다음 명령을 실행한 뒤 Safari에서 [미리보기](http://127.0.0.1:8000/)를 여세요.

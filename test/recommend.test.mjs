@@ -15,6 +15,8 @@ test("맛 프로필은 값이 있을 때만 저장해 이전 백업과 모양이
   assert.ok(!("body" in bean));
   assert.throws(() => makeBean({ ...base, roastLevel: "blonde" }));
   assert.throws(() => makeBean({ ...base, acidity: 6 }));
+  assert.equal(makeBean({ ...base, weight: "200" }).weight, 200);
+  assert.throws(() => makeBean({ ...base, weight: -1 }));
 });
 
 test("언스페셜티 상품을 원두 정보로 바꾼다", () => {
@@ -36,6 +38,12 @@ test("언스페셜티 상품을 원두 정보로 바꾼다", () => {
   assert.equal(bean.acidity, 3);
   assert.ok(!("ferment" in bean));
   assert.doesNotThrow(() => makeBean({ ...bean, id: "x", roastDate: "2026-12-01" }));
+  const blend = toBean({ name: "블렌드", detail: { specs: [
+    { label: "로스팅 포인트", value: "Light #88" },
+    { label: "블렌드 구성", entries: [{ text: "Ethiopia A Washed", ratio: 60 }, { text: "Colombia B", ratio: 40 }] },
+  ] } });
+  assert.equal(blend.roastLevel, "light");
+  assert.equal(blend.origin, "Ethiopia A Washed 60% + Colombia B 40%");
 });
 
 test("로스팅이 맞는 레시피가 위로 오고, AI 순위 줄은 유효한 번호만 읽는다", () => {

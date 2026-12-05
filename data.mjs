@@ -46,6 +46,11 @@ function beanProfile(record) {
     if (!(record.roastLevel in roastLevels)) throw invalidBackup();
     profile.roastLevel = record.roastLevel;
   }
+  if (record.weight !== undefined && record.weight !== null && record.weight !== "") {
+    const weight = Number(record.weight);
+    if (!Number.isFinite(weight) || weight <= 0 || weight > 5000) throw invalidBackup();
+    profile.weight = weight;
+  }
   for (const key of Object.keys(gaugeLabels)) {
     if (record[key] === undefined || record[key] === null || record[key] === "") continue;
     const value = Number(record[key]);

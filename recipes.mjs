@@ -1020,6 +1020,9 @@ export function filterRecipes(brewer = "", orientation = "", serve = "") {
     (!serve || serveOf(recipe) === serve));
 }
 
+export const grindBasis = { c40: "원문 C40", grinder: "다른 그라인더 환산", descriptor: "분쇄도 표현 환산", estimate: "추정" };
+export const clicksText = (recipe) => recipe.clicks ? `C40 ${recipe.clicks[0]}~${recipe.clicks[1]}클릭` : "";
+
 export const tasteLabels = { acidity: "산미", sweetness: "단맛", body: "바디", balance: "균형" };
 const tasteGauge = { acidity: "acidity", sweetness: "ferment", body: "body" };
 
@@ -1056,7 +1059,7 @@ export function aiPrompt(bean, candidates) {
     const setup = [orientationLabels[recipe.orientation] ?? recipe.brewer, serveLabels[serveOf(recipe)],
       `${recipe.coffee}g/${recipe.water}g` + (recipe.ice ? `+얼음 ${recipe.ice}g` : ""), recipe.temperature && `${recipe.temperature}°C`]
       .filter(Boolean).join(", ");
-    return `${recipeNumber(recipe)}. ${recipe.recipe} (${setup}) - ${recipe.feature}`;
+    return `${recipeNumber(recipe)}. ${recipe.recipe} (${[setup, clicksText(recipe)].filter(Boolean).join(", ")}) - ${recipe.feature}`;
   });
   return [
     "홈브루잉 레시피 추천을 부탁해요. 아래 원두에 가장 잘 맞는 레시피를 후보 중에서 골라 주세요.",

@@ -1,7 +1,7 @@
 import { roastDay, today } from "./dates.mjs";
 import { accessJournal, backupFrom, brewers, gaugeLabels, makeBean, makeBrew, mergeBackup, newId, outcomes, roastLevels } from "./data.mjs";
 
-import { aeroPress, aiPrompt, filterRecipes, orientationLabels, parseAiRanking, rankRecipes, recipes, serveLabels, serveOf } from "./recipes.mjs";
+import { aeroPress, aiPrompt, clicksText, filterRecipes, grindBasis, orientationLabels, parseAiRanking, rankRecipes, recipes, serveLabels, serveOf } from "./recipes.mjs";
 import { loadUnspecialty } from "./unspecialty.mjs";
 
 const byId = (id) => document.getElementById(id);
@@ -182,6 +182,11 @@ function prepareBrew(beanId, brew = null, preset = undefined) {
   byId("guide-orientation").textContent = [orientationLabels[preset?.orientation], preset?.ice && serveLabels.iced]
     .filter(Boolean).join(" · ");
   byId("inverted-note").hidden = preset?.orientation !== "inverted";
+  byId("recipe-grind").hidden = !preset?.clicks;
+  if (preset?.clicks) {
+    byId("recipe-grind").textContent = `추천 분쇄: ${clicksText(preset)} (${grindBasis[preset.grind.basis]}` +
+      (preset.grind.original && preset.grind.original !== "원문 없음" ? ` · 원문: ${preset.grind.original})` : ")");
+  }
   byId("recipe-steps").replaceChildren(...(preset?.steps ?? []).map((step) => element("li", step)));
   if (preset) byId("recipe-source").href = preset.source;
   updateDay();
@@ -252,6 +257,7 @@ function recipeItem(preset) {
   const facts = [orientationLabels[preset.orientation] ?? preset.brewer, serveOf(preset) === "iced" && serveLabels.iced,
     `${preset.coffee}g / ${preset.water}g` + (preset.ice ? ` + 얼음 ${preset.ice}g` : "")].filter(Boolean);
   if (preset.temperature) facts.push(`${preset.temperature}°C`);
+  if (preset.clicks) facts.push(clicksText(preset));
   if (rankNotes.has(preset)) facts.unshift(rankNotes.get(preset).place);
   content.append(
     element("span", facts.join(" · "), "recipe-facts"),
@@ -413,7 +419,7 @@ for (const select of document.querySelectorAll(".gauge-fields select")) {
 
 byId("load-catalog").addEventListener("click", async () => {
   const select = byId("catalog-bean");
-  message("언스페셜티 원두 목록을 불러오는 중이에요.");
+  message("판매 중인 원두 목록을 불러오는 중이에요.");
   try {
     catalogBeans = await loadUnspecialty();
     select.replaceChildren(new Option("원두를 고르세요", ""),
@@ -451,7 +457,7 @@ function renderBeans() {
     });
     const labels = element("span", undefined, "bean-card-name");
     labels.append(element("strong", bean.name));
-    labels.append(element("span", [bean.roaster, "로스팅 " + displayDate(bean.roastDate)].filter(Boolean).join(" · "), "hint"));
+    labels.append(element("span", [bean.roaster, "로스팅 " + displayDate(bean.roastDate), bean.weight && `${bean.weight}g`].filter(Boolean).join(" · "), "hint"));
     const count = element("span", `${counts.get(bean.id) ?? 0}잔`, "bean-count");
     card.append(labels, count);
     return card;

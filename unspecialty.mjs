@@ -9,14 +9,16 @@ export function roastLevelOf(text = "") {
 }
 
 export function toBean(product, roaster = "") {
-  const specs = Object.fromEntries((product.detail?.specs ?? []).map(({ label, value }) => [label, value]));
+  const specs = Object.fromEntries((product.detail?.specs ?? []).map(({ label, value, entries }) =>
+    [label, value ?? entries?.map((entry) => `${entry.text}${entry.ratio ? ` ${entry.ratio}%` : ""}`).join(" + ")]));
   const bean = {
     name: product.name.slice(0, 120),
     roaster: roaster.slice(0, 120),
-    origin: [specs["국가"], specs["지역"], specs["품종"], specs["가공 방식"]].filter(Boolean).join(" · ").slice(0, 120),
+    origin: ([specs["국가"], specs["지역"], specs["품종"], specs["가공 방식"]].filter(Boolean).join(" · ") ||
+      specs["블렌드 구성"] || "").slice(0, 120),
     tastingNotes: (specs["컵 노트"] ?? product.cupNotes ?? "").slice(0, 160),
     shop: "언스페셜티",
-    roastLevel: roastLevelOf(specs["로스팅"]),
+    roastLevel: roastLevelOf(specs["로스팅"] ?? specs["로스팅 포인트"]),
   };
   for (const { label, value } of product.detail?.gauges ?? []) {
     if (gaugeKeys[label] && Number.isInteger(value) && value >= 1 && value <= 5) bean[gaugeKeys[label]] = value;

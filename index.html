@@ -122,6 +122,7 @@
             <div id="recipe-guide" class="recipe-guide" hidden>
               <h3>추출 순서 <span id="guide-orientation" class="hint"></span></h3>
               <p id="inverted-note" class="hint" hidden>역방향은 뜨거운 물이 쏟아질 수 있어 제조사가 권장하지 않아요. <a href="https://aeropress.com/pages/faq" target="_blank" rel="noopener noreferrer">제조사 안내 ↗</a></p>
+              <p id="recipe-grind" class="hint" hidden></p>
               <ol id="recipe-steps"></ol>
               <a id="recipe-source" href="#" target="_blank" rel="noopener noreferrer">원본 레시피 ↗</a>
             </div>
@@ -169,20 +170,23 @@
 
     <section id="bean-new" aria-labelledby="bean-new-title" hidden>
       <header class="screen-heading">
-        <h1 id="bean-new-title" tabindex="-1">원두 등록</h1>
+        <h1 id="bean-new-title" tabindex="-1">원두 등록하기</h1>
         <button id="cancel-bean" class="plain" type="button">취소</button>
       </header>
       <form id="bean-form" class="sheet bean-form">
         <div class="catalog-pick">
-          <button id="load-catalog" class="plain" type="button">언스페셜티 원두 불러오기</button>
-          <select id="catalog-bean" aria-label="언스페셜티 원두" hidden></select>
+          <button id="load-catalog" class="plain" type="button">판매 중인 원두 정보 불러오기</button>
+          <select id="catalog-bean" aria-label="판매 중인 원두" hidden></select>
+          <p class="hint">온라인 구매처 중 지금은 언스페셜티만 불러올 수 있어요. 오프라인에서 산 원두는 아래에 직접 적어 주세요.</p>
         </div>
         <label for="bean-name">원두 이름</label>
-        <input id="bean-name" name="name" required maxlength="120" autocomplete="off" placeholder="예: 에티오피아 구지">
+        <input id="bean-name" name="name" required maxlength="120" autocomplete="off">
         <label for="roast-date">로스팅일</label>
         <input id="roast-date" name="roastDate" type="date" required>
         <label for="roaster">로스터리</label>
         <input id="roaster" name="roaster" maxlength="120" placeholder="예: 비로소커피">
+        <label for="bean-weight">용량 (g)</label>
+        <input id="bean-weight" name="weight" type="number" inputmode="decimal" min="1" max="5000" step="1" placeholder="예: 200">
         <details class="details">
           <summary>산지·가공, 컵노트, 구매처</summary>
           <label for="origin">산지·가공</label>
